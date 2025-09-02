@@ -1,10 +1,3 @@
-[build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
-
-[bdist_wheel]
-universal = 1
-
 [project]
 name = "rssbuilder"
 version = "0.0.0"
@@ -13,22 +6,28 @@ dependencies = [
     "feedgen",
     "pydantic",
     "pyyaml",
-    "platformdirs",
-    "importlib-metadata; python_version >= '3.11'",
+    "platformdirs"
 ]
+requires-python = ">=3.13"
 readme = "README.md"
 description = "RSS builder"
-license = {file = "LICENSE"}
+license = "GPL-3.0-or-later"
 
+[dependency-groups]
+dev = [
+    "ipdb>=0.13.13",
+    "ipython>=9.5.0",
+    "pre-commit>=4.3.0",
+]
+
+[project.scripts]
+rssbuilder = "rssbuilder.cli:main"
 
 [tool.setuptools]
 packages = ["rssbuilder"]
 
-[tool.black]
-target-version = ['py311']
+# [tool.black]
+# target-version = ['py313']
 
-[tool.isort]
-profile = "black"
-
-[project.scripts]
-rssbuilder = "rssbuilder.cli:main"
+# [tool.isort]
+# profile = "black"
